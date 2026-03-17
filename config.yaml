@@ -1,0 +1,18 @@
+versions:
+  CHUNKING_VERSION: structure_aware_v1
+  EMBEDDING_MODEL_NAME: BAAI/bge-small-en-v1.5
+  EMBEDDING_MODEL_LOCAL_PATH: models/bge-small-en-v1.5
+  EMBEDDING_DIM: 384
+
+pipeline:
+  input_chunks: data/processed/chunks.jsonl
+  storage_dir: storage
+  min_text_chars: 80
+  batch_size: 64
+  normalize_embeddings: true
+
+faiss:
+  index_type: flatip # flatip | hnsw
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+

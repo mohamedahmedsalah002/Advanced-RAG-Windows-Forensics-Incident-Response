@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Environment
+.env
+*.env
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Data — PDFs are large, do not commit
+data/raw/*.pdf
+data/raw/*.PDF
+
+# Processed data (regenerable)
+data/processed/
+
+# Storage artifacts (regenerable from index build)
+storage/faiss.index
+storage/id_map.json
+storage/metadata.sqlite
+storage/build_info.json
+
+# Downloaded model weights (large, regenerable)
+models/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+nohup.out

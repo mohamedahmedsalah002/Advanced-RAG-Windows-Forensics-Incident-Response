@@ -1,0 +1,20 @@
+services:
+  rag-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: advanced-rag-app
+    working_dir: /app
+    tty: true
+    stdin_open: true
+    volumes:
+      - ./:/app
+      - rag_storage:/app/storage
+    environment:
+      - CHUNKING_VERSION=${CHUNKING_VERSION:-structure_aware_v1}
+      - EMBEDDING_MODEL_NAME=${EMBEDDING_MODEL_NAME:-BAAI/bge-small-en-v1.5}
+      - EMBEDDING_DIM=${EMBEDDING_DIM:-384}
+
+volumes:
+  rag_storage:
+

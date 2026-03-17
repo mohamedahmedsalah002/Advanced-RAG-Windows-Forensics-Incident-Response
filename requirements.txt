@@ -1,0 +1,7 @@
+pdfplumber>=0.11.0
+numpy
+faiss-cpu
+sentence-transformers
+PyYAML
+streamlit>=1.35.0
+openai>=1.30.0

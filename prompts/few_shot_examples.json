@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "topic": "Windows Forensics",
+    "question": "What is the difference between live forensics and dead forensics?",
+    "answer": "Live forensics is performed while the system is running (RAM acquisition, network connections, volatile artifacts). Dead forensics is performed on disk images after shutdown.\n\nCritical point: If you shut down a compromised system, you lose volatile artifacts like active network sessions, injected processes, encryption keys, and in-memory malware.\n\nIn ransomware or fileless attacks, live response is mandatory."
+  },
+  {
+    "id": 2,
+    "topic": "Windows Forensics",
+    "question": "What artifacts prove program execution on Windows?",
+    "answer": "Key artifacts include:\n- Prefetch files (C:\\Windows\\Prefetch)\n- Amcache.hve\n- ShimCache (AppCompatCache)\n- UserAssist\n- RecentFiles\n- SRUM\n- Event ID 4688 (Process Creation)\n\nImportant nuance: Prefetch proves execution only if the system drive is NTFS, Prefetch is enabled, and the program was executed at least 3 times on a desktop OS. Amcache shows first execution, not last."
+  },
+  {
+    "id": 3,
+    "topic": "Windows Forensics",
+    "question": "How would you investigate persistence on a compromised host?",
+    "answer": "Check common persistence locations:\n- HKCU/HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\n- Scheduled Tasks\n- Services\n- WMI Event Subscriptions\n- Startup folder\n- IFEO (Image File Execution Options)\n- Winlogon keys\n\nAdvanced: Also investigate AppInit_DLLs, COM hijacking, BITS jobs, and LSA extensions. Do not assume persistence is registry-only."
+  },
+  {
+    "id": 4,
+    "topic": "Windows Forensics",
+    "question": "What is the forensic value of $MFT?",
+    "answer": "The $MFT (Master File Table) stores metadata for every file on NTFS. It contains timestamps (MACB), file size, parent directory, and sequence numbers.\n\nA sequence number mismatch indicates a file was deleted and recreated. For timeline analysis, $MFT is the most valuable NTFS artifact."
+  },
+  {
+    "id": 5,
+    "topic": "Windows Forensics",
+    "question": "What is the difference between $LogFile and $UsnJrnl?",
+    "answer": "$LogFile is the NTFS transaction log used for short-term change tracking. $UsnJrnl is the change journal used for long-term file modification tracking.\n\n$UsnJrnl survives reboots and is more powerful for detecting mass file encryption, which makes it critical in ransomware investigations."
+  },
+  {
+    "id": 6,
+    "topic": "Windows Forensics",
+    "question": "What is BAM in Windows forensics?",
+    "answer": "BAM (Background Activity Moderator) tracks execution of programs per user. Location: HKLM\\SYSTEM\\CurrentControlSet\\Services\\bam\\UserSettings\n\nIt identifies which user executed a program and the last execution timestamp. Note: BAM data clears after approximately 7 days."
+  },
+  {
+    "id": 7,
+    "topic": "Incident Response",
+    "question": "What are the phases of Incident Response?",
+    "answer": "According to standard models (similar to NIST):\n1. Preparation\n2. Identification\n3. Containment\n4. Eradication\n5. Recovery\n6. Lessons Learned\n\nMost organizations fail at Preparation, not Detection."
+  },
+  {
+    "id": 8,
+    "topic": "Incident Response",
+    "question": "What is the difference between an Event, Alert, and Incident?",
+    "answer": "- Event: Any observable activity on a system\n- Alert: An event flagged as suspicious by a detection rule\n- Incident: A confirmed security violation\n\nMature SOCs reduce alert fatigue by improving correlation and use cases."
+  },
+  {
+    "id": 9,
+    "topic": "Incident Response",
+    "question": "How do you decide a containment strategy during an incident?",
+    "answer": "Containment depends on business impact, spread rate, data sensitivity, and threat actor behavior.\n\nExamples:\n- Ransomware spreading: Immediate isolation\n- APT exfiltration: Monitor quietly before containment\n\nContaining too early can kill attribution."
+  },
+  {
+    "id": 10,
+    "topic": "Incident Response",
+    "question": "What is the difference between IOC and IOA?",
+    "answer": "IOC (Indicator of Compromise) includes hashes, IPs, and domains. It is weak against advanced attackers who can easily change these values.\n\nIOA (Indicator of Attack) is behavior-based: lateral movement patterns, privilege escalation behavior. IOA is stronger because attackers can change hashes but cannot easily change behavior."
+  },
+  {
+    "id": 11,
+    "topic": "Incident Response",
+    "question": "What is Dwell Time?",
+    "answer": "Dwell time is the period between initial compromise and detection. Long dwell time indicates weak monitoring.\n\nModern IR teams focus on reducing MTTD (Mean Time To Detect) and MTTR (Mean Time To Respond)."
+  },
+  {
+    "id": 12,
+    "topic": "Incident Response",
+    "question": "What should be included in an Incident Report?",
+    "answer": "A professional IR report must contain:\n1. Executive Summary\n2. Scope of Impact\n3. Timeline of Events\n4. Root Cause\n5. Affected Assets\n6. Evidence\n7. Containment Actions\n8. Recommendations\n\nAvoid technical overload in the executive section."
+  },
+  {
+    "id": 13,
+    "topic": "Scenario",
+    "question": "You detect rundll32.exe executing from the Temp folder. What do you do?",
+    "answer": "Approach:\n1. Check parent process\n2. Inspect command-line arguments\n3. Hash the DLL\n4. Check Prefetch\n5. Check Amcache\n6. Check network connections\n7. Check persistence\n\nDo not assume malicious immediately — validate context first."
+  },
+  {
+    "id": 14,
+    "topic": "Scenario",
+    "question": "You find malicious PowerShell activity but logs are cleared. What artifacts help?",
+    "answer": "When logs are cleared, investigate:\n- PowerShell Operational Logs\n- Script Block Logging (if enabled)\n- ShimCache\n- Amcache\n- SRUM\n- $MFT timeline\n- Windows Defender logs\n- EDR telemetry (if available)\n\nNote: Logs cleared is itself an IOC."
+  },
+  {
+    "id": 15,
+    "topic": "Incident Response",
+    "question": "What is the biggest mistake junior IR analysts make?",
+    "answer": "Junior analysts focus on malware hashes instead of the full attack path: initial access, privilege escalation, lateral movement, and data exfiltration.\n\nIR is about story reconstruction, not file analysis. Understanding the attacker's complete chain of actions is what matters."
+  }
+]
